@@ -1,0 +1,96 @@
+---
+import { Image } from "astro:assets";
+import crest from "../assets/brand/logo-crest.png";
+import heroPhoto from "../assets/photos/photo-3.jpg";
+import { contact } from "../data/site";
+---
+
+<section id="top" class="relative overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-24">
+  <div class="relative mx-auto max-w-4xl px-5 text-center sm:px-8">
+    <!-- Honest admissions badge -->
+    <p class="reveal reveal-1 mb-8 inline-flex items-center gap-2 rounded-full border border-copper/30 bg-parchment-deep/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-copper shadow-sm">
+      <span class="relative flex h-2 w-2">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-terracotta opacity-60"></span>
+        <span class="relative inline-flex h-2 w-2 rounded-full bg-terracotta"></span>
+      </span>
+      Open for admission · 2026
+    </p>
+
+    <Image
+      src={crest}
+      alt="Marvels Academy School crest"
+      width={160}
+      height={160}
+      loading="eager"
+      class="reveal reveal-1 mx-auto mb-7 h-28 w-28 drop-shadow-md sm:h-32 sm:w-32"
+    />
+
+    <p class="reveal reveal-2 text-sm font-semibold uppercase tracking-[0.3em] text-copper">
+      Marvels Academy School · Days of Glory
+    </p>
+
+    <!-- Emotional headline — the gate-welcome thesis -->
+    <h1 class="reveal reveal-2 mx-auto mt-5 max-w-3xl text-balance text-hero font-semibold text-ink">
+      Every morning begins with a
+      <span class="text-copper italic">welcome at the gate</span>
+    </h1>
+
+    <p class="reveal reveal-3 mx-auto mt-7 max-w-xl text-lg leading-relaxed text-ink/70">
+      A warm, well-run early-years home in Mpererwe, Kampala — Crèche,
+      Pre-School, Nursery and Day &amp; Boarding Care for children aged 2 to 6.
+    </p>
+
+    <!-- CTAs -->
+    <div class="reveal reveal-3 mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a
+        href={`tel:${contact.phone1Tel}`}
+        class="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-terracotta px-8 py-4 text-base font-semibold text-parchment shadow-lg shadow-terracotta/20 transition-all duration-200 hover:scale-[1.03] hover:bg-copper sm:w-auto"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M2.5 5.5C2.5 4 3.7 3 5 3h2c.6 0 1.1.4 1.3 1l1 3.3c.1.5 0 1-.4 1.4L7.5 13a13 13 0 0 0 5 5l1.3-1.4c.4-.4.9-.5 1.4-.4l3.3 1c.6.2 1 .7 1 1.3v2c0 1.3-1 2.5-2.5 2.5C9.2 23 1 14.8 1 5.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        Call to enroll
+      </a>
+      <a
+        href={contact.whatsapp}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-ink/20 bg-parchment/60 px-8 py-4 text-base font-semibold text-ink backdrop-blur transition-colors duration-200 hover:border-copper hover:text-copper sm:w-auto"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1.6.2-4.5-1.4-3.9-3.8-4-4-.7-1-.7-1.9.5-1.3.7-1.5.4-.2.6-.2h.4c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5c-.2.2-.3.4-.1.7s.7 1.2 1.5 1.9c1 .9 1.8 1.1 2.1 1.3s.4.1.6-.1.7-.8.9-1 .4-.2.6-.1l2 .9c.2.1.4.2.4.3.1.2.1.6-.1 1.2Z"/>
+        </svg>
+        WhatsApp us
+      </a>
+    </div>
+  </div>
+
+  <!-- Hero photo, set into an architectural "gate" frame (the signature) -->
+  <div class="relative mx-auto mt-16 max-w-5xl px-5 sm:mt-20 sm:px-8">
+    <div class="relative">
+      <!-- offset copper frame for depth -->
+      <div class="gate-left absolute -inset-3 -z-10 rounded-[2rem] border border-copper/30 sm:-inset-5" aria-hidden="true"></div>
+      <!-- gate posts -->
+      <span class="gate-left absolute -left-3 top-8 bottom-8 w-[3px] rounded-full bg-gradient-to-b from-copper/0 via-copper/60 to-copper/0 sm:-left-5" aria-hidden="true"></span>
+      <span class="gate-right absolute -right-3 top-8 bottom-8 w-[3px] rounded-full bg-gradient-to-b from-copper/0 via-copper/60 to-copper/0 sm:-right-5" aria-hidden="true"></span>
+
+      <figure class="reveal reveal-4 relative overflow-hidden rounded-3xl shadow-2xl ring-1 ring-ink/10">
+        <Image
+          src={heroPhoto}
+          alt="Marvels Academy children greeting each other in the morning, with a teacher nearby"
+          widths={[480, 768, 1200, 1600]}
+          sizes="(max-width: 1024px) 100vw, 1024px"
+          loading="eager"
+          fetchpriority="high"
+          class="aspect-[16/10] w-full object-cover"
+        />
+        <!-- caption ribbon for weight -->
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent p-6 text-left sm:p-8">
+          <p class="font-display text-lg font-medium text-parchment sm:text-xl">
+            “We meet every child at the gate — by name, every single morning.”
+          </p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

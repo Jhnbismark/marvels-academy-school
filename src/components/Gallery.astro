@@ -1,0 +1,51 @@
+---
+import { Image } from "astro:assets";
+import SectionHeading from "./SectionHeading.astro";
+
+// Real brand photos. To swap one, replace the file in src/assets/photos/
+// (keep the same name) or import a new file and update this list.
+import p1 from "../assets/photos/photo-1.jpg";
+import p2 from "../assets/photos/photo-2.jpg";
+import p4 from "../assets/photos/photo-4.jpg";
+import p5 from "../assets/photos/photo-5.jpg";
+import p6 from "../assets/photos/photo-6.jpg";
+import p7 from "../assets/photos/photo-7.jpg";
+
+// Note: photo-8 (the full class) features in the "Why us" section, and
+// photo-3 leads the hero — so they're kept out of the grid to avoid repeats.
+const gallery = [
+  { src: p5, alt: "Three smiling pupils together in a colourful classroom" },
+  { src: p6, alt: "A pupil raising her hand eagerly during a lesson" },
+  { src: p2, alt: "Friends sharing a laugh by the learning charts" },
+  { src: p7, alt: "A boy concentrating as he writes in his book" },
+  { src: p1, alt: "Two pupils chatting in the school courtyard" },
+  { src: p4, alt: "Classmates posing proudly in their uniforms" },
+];
+---
+
+<section id="gallery" class="relative py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <SectionHeading index="03" eyebrow="A day with us" title="Faces from our mornings" />
+
+    <p class="mx-auto mt-6 max-w-xl text-center text-lg text-ink/65" data-animate>
+      Real children, real days at Marvels Academy.
+    </p>
+
+    <div class="mt-16 gap-4 [column-fill:_balance] sm:columns-2 lg:columns-3" data-stagger>
+      {
+        gallery.map((photo, i) => (
+          <figure data-animate class="group mb-4 break-inside-avoid overflow-hidden rounded-2xl ring-1 ring-ink/10 shadow-md transition-transform duration-500 hover:scale-[1.02]">
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              widths={[320, 480, 640]}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              loading={i < 3 ? "eager" : "lazy"}
+              class="w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

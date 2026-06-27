@@ -1,0 +1,66 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import { school, contact, maps } from "../data/site";
+---
+
+<section id="visit" class="relative bg-parchment-deep/40 py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <SectionHeading index="04" eyebrow="Visit us" title="Come and see for yourself" align="left" />
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-2">
+      <!-- Details -->
+      <div class="flex flex-col gap-8" data-animate>
+        <div>
+          <h3 class="font-display text-lg font-semibold text-ink">Where to find us</h3>
+          <p class="mt-2 max-w-md text-ink/70">{school.location}.</p>
+          <p class="mt-1 text-ink/70">{school.postal}</p>
+          <a
+            href={maps.directions}
+            target="_blank"
+            rel="noopener"
+            class="mt-4 inline-flex items-center gap-2 font-semibold text-copper hover:text-terracotta"
+          >
+            Get directions
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="grid gap-px overflow-hidden rounded-2xl bg-ink/8 ring-1 ring-ink/8 sm:grid-cols-2">
+          <a href={`tel:${contact.phone1Tel}`} class="flex flex-col bg-parchment p-5 transition-colors hover:bg-sand/40">
+            <span class="text-xs font-semibold uppercase tracking-wide text-copper">Call</span>
+            <span class="mt-1 font-display text-lg font-semibold text-ink">{contact.phone1Display}</span>
+          </a>
+          <a href={contact.whatsapp} target="_blank" rel="noopener" class="flex flex-col bg-parchment p-5 transition-colors hover:bg-sand/40">
+            <span class="text-xs font-semibold uppercase tracking-wide text-copper">Call / WhatsApp</span>
+            <span class="mt-1 font-display text-lg font-semibold text-ink">{contact.phone2Display}</span>
+          </a>
+          <a href={`mailto:${contact.email}`} class="flex flex-col bg-parchment p-5 transition-colors hover:bg-sand/40 sm:col-span-2">
+            <span class="text-xs font-semibold uppercase tracking-wide text-copper">Email</span>
+            <span class="mt-1 font-display text-lg font-semibold text-ink break-all">{contact.email}</span>
+          </a>
+        </div>
+
+        <a
+          href={`tel:${contact.phone1Tel}`}
+          class="inline-flex w-fit items-center justify-center gap-2 rounded-full bg-terracotta px-7 py-3.5 text-base font-semibold text-parchment shadow-md transition-all duration-200 hover:scale-[1.03] hover:bg-copper"
+        >
+          Call to enroll
+        </a>
+      </div>
+
+      <!-- Map -->
+      <div class="overflow-hidden rounded-3xl ring-1 ring-ink/10 shadow-xl" data-animate>
+        <iframe
+          title={`Map showing ${school.name} on Gayaza Road, Mpererwe`}
+          src={maps.embed}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="h-full min-h-[340px] w-full border-0"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+---
+import { contact } from "../data/site";
+---
+
+<section class="relative overflow-hidden bg-ink py-20 text-parchment sm:py-24">
+  <!-- warm glow + gate-post detail for weight -->
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="absolute -left-20 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-copper/20 blur-3xl"></div>
+    <div class="absolute -right-16 bottom-0 h-64 w-64 rounded-full bg-terracotta/15 blur-3xl"></div>
+  </div>
+
+  <div class="relative mx-auto max-w-3xl px-5 text-center sm:px-8" data-animate>
+    <p class="text-xs font-semibold uppercase tracking-[0.3em] text-sand">Open for admission</p>
+    <h2 class="mx-auto mt-5 max-w-2xl text-balance text-display font-semibold tracking-tight text-parchment">
+      Give your child a place where they are known and welcomed
+    </h2>
+    <p class="mx-auto mt-5 max-w-xl text-lg text-parchment/70">
+      Call or message us today — we will gladly show you around and answer
+      every question.
+    </p>
+
+    <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a
+        href={`tel:${contact.phone1Tel}`}
+        class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-terracotta px-8 py-4 text-base font-semibold text-parchment shadow-lg transition-all duration-200 hover:scale-[1.03] hover:bg-copper sm:w-auto"
+      >
+        Call to enroll · {contact.phone1Display}
+      </a>
+      <a
+        href={contact.whatsapp}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-parchment/25 px-8 py-4 text-base font-semibold text-parchment transition-colors duration-200 hover:border-sand hover:text-sand sm:w-auto"
+      >
+        WhatsApp {contact.phone2Display}
+      </a>
+    </div>
+  </div>
+</section>

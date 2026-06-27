@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import crest from "../assets/brand/logo-crest.png";
+import { school, contact, nav } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink text-parchment/80">
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+    <div class="grid gap-10 md:grid-cols-3">
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-3">
+          <Image src={crest} alt="" width={120} height={120} class="h-16 w-16 rounded-full ring-1 ring-parchment/15" loading="lazy" />
+          <div class="leading-tight">
+            <p class="font-display text-lg font-semibold text-parchment">Marvels Academy</p>
+            <p class="text-xs uppercase tracking-[0.2em] text-copper">Days of Glory</p>
+          </div>
+        </div>
+        <p class="mt-4 max-w-xs text-sm text-parchment/60">
+          A warm, well-run pre-school in Mpererwe, Kampala. Now open for admission.
+        </p>
+      </div>
+
+      <!-- Explore -->
+      <nav aria-label="Footer" class="text-sm">
+        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-parchment/50">Explore</p>
+        <ul class="flex flex-col gap-2">
+          {nav.map((i) => (
+            <li><a href={i.href} class="text-parchment/75 hover:text-copper">{i.label}</a></li>
+          ))}
+          <li><a href="#top" class="text-parchment/75 hover:text-copper">Back to top</a></li>
+        </ul>
+      </nav>
+
+      <!-- Contact -->
+      <div class="text-sm">
+        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-parchment/50">Contact</p>
+        <ul class="flex flex-col gap-2">
+          <li><a href={`tel:${contact.phone1Tel}`} class="hover:text-copper">{contact.phone1Display}</a></li>
+          <li><a href={contact.whatsapp} target="_blank" rel="noopener" class="hover:text-copper">{contact.phone2Display} · WhatsApp</a></li>
+          <li><a href={`mailto:${contact.email}`} class="break-all hover:text-copper">{contact.email}</a></li>
+          <li class="mt-1 text-parchment/60">{school.location}.</li>
+          <li class="text-parchment/60">{school.postal}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-parchment/10 pt-6 text-xs text-parchment/50">
+      © {year} {school.name}. All rights reserved.
+    </div>
+  </div>
+</footer>

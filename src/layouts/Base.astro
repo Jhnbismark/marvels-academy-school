@@ -1,0 +1,113 @@
+---
+import "../styles/global.css";
+// Self-hosted variable fonts (no external CDN — Cloudflare-friendly)
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/hanken-grotesk";
+import { school } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = `${school.name} — ${school.tagline}`,
+  description = `${school.name}, a warm and well-run pre-school in Mpererwe, Kampala. Crèche, pre-school, nursery and day & boarding care. Now open for admission.`,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- enable JS-gated reveal styles before paint (avoids flash) -->
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1c2b3a" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- LocalBusiness / School structured data -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Preschool",
+        name: school.name,
+        slogan: school.tagline,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: school.location,
+          addressLocality: "Kampala",
+          addressCountry: "UG",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: school.coords.lat,
+          longitude: school.coords.lng,
+        },
+        telephone: "+256777802629",
+        email: "academymarvels@gmail.com",
+      })}
+    />
+  </head>
+  <body class="paper-grain">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-parchment"
+      >Skip to content</a
+    >
+    <slot />
+
+    <script>
+      // Scroll-triggered reveal with staggered children.
+      const prefersReduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      const items = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-animate]")
+      );
+
+      if (prefersReduced || !("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.add("in-view"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target as HTMLElement;
+              // stagger siblings sharing the same [data-stagger] parent
+              const group = el.closest("[data-stagger]");
+              if (group) {
+                const sibs = Array.from(
+                  group.querySelectorAll<HTMLElement>("[data-animate]")
+                );
+                sibs.forEach((s, i) =>
+                  s.style.setProperty("--reveal-delay", `${i * 90}ms`)
+                );
+              }
+              el.classList.add("in-view");
+              io.unobserve(el);
+            });
+          },
+          { rootMargin: "0px 0px -10% 0px", threshold: 0.12 }
+        );
+        items.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+---
+/**
+ * Editorial section heading: a short copper rule + tracked label as the
+ * eyebrow, then a large display title. Weighty and premium — no childish
+ * flourishes.
+ */
+interface Props {
+  eyebrow: string;
+  title: string;
+  index?: string;
+  align?: "center" | "left";
+  dark?: boolean;
+}
+const { eyebrow, title, index, align = "center", dark = false } = Astro.props;
+const alignment =
+  align === "center" ? "items-center text-center" : "items-start text-left";
+const ruleColor = dark ? "bg-sand" : "bg-copper";
+const labelColor = dark ? "text-sand" : "text-copper";
+const titleColor = dark ? "text-parchment" : "text-ink";
+---
+
+<div class={`flex flex-col ${alignment} gap-4`} data-animate>
+  <div class={`flex items-center gap-3 ${align === "center" ? "justify-center" : ""}`}>
+    {index && (
+      <span class={`font-display text-sm font-semibold tabular-nums ${labelColor} opacity-70`}>
+        {index}
+      </span>
+    )}
+    <span class={`h-px w-10 ${ruleColor}`}></span>
+    <p class={`text-xs font-semibold uppercase tracking-[0.28em] ${labelColor}`}>
+      {eyebrow}
+    </p>
+  </div>
+  <h2 class={`max-w-3xl text-balance text-display font-semibold tracking-tight ${titleColor}`}>
+    {title}
+  </h2>
+</div>
